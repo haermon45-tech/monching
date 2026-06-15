@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Haermon Aspuria | Sales Consultant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0B1F3A;
+      --steel:   #1E3A5F;
+      --gold:    #C9972A;
+      --gold-lt: #E8B84B;
+      --cream:   #F7F3EE;
+      --smoke:   #D6D0C8;
+      --white:   #FFFFFF;
+      --text:    #1A1A2E;
+      --muted:   #6B7280;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(11,31,58,0.96);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      height: 64px;
+      border-bottom: 1px solid rgba(201,151,42,0.3);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: var(--smoke);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-lt); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(145deg, var(--navy) 0%, var(--steel) 100%);
+      display: flex; align-items: center;
+      padding: 100px 6vw 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(201,151,42,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    /* Signature: vertical gold rule */
+    .hero::after {
+      content: '';
+      position: absolute;
+      left: 6vw; top: 20%; bottom: 20%;
+      width: 3px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    }
+    .hero-inner {
+      max-width: 720px;
+      margin-left: 5vw;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.08;
+      margin-bottom: 0.5rem;
+    }
+    .hero-name span { color: var(--gold); }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.2vw, 1.4rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--smoke);
+      margin-bottom: 1.8rem;
+    }
+    .hero-desc {
+      font-size: 0.97rem;
+      color: rgba(214,208,200,0.85);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 2.6rem;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 2.2rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .hero-cta:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+    /* ── STATS STRIP ── */
+    .stats {
+      background: var(--white);
+      border-top: 3px solid var(--gold);
+      display: flex; justify-content: center; flex-wrap: wrap;
+      gap: 0;
+    }
+    .stat-item {
+      flex: 1; min-width: 160px;
+      padding: 2.2rem 2rem;
+      text-align: center;
+      border-right: 1px solid var(--smoke);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .stat-num span { color: var(--gold); font-size: 1.4rem; }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 90px 6vw; }
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-lead {
+      font-size: 0.97rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 3.5rem;
+    }
+    .about-text p {
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: #374151;
+      margin-bottom: 1rem;
+    }
+    .brand-list {
+      display: flex; flex-direction: column; gap: 0.6rem;
+      margin-top: 1.4rem;
+    }
+    .brand-item {
+      display: flex; align-items: center; gap: 0.8rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+    .brand-dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .about-card {
+      background: var(--navy);
+      color: var(--white);
+      padding: 2.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 10rem;
+      color: rgba(201,151,42,0.15);
+      position: absolute;
+      top: -1.5rem; left: 1.5rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .about-card p {
+      font-size: 1rem;
+      line-height: 1.8;
+      font-style: italic;
+      color: var(--smoke);
+      position: relative;
+      z-index: 1;
+    }
+    .about-card-author {
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── EXPERTISE ── */
+    .expertise { background: var(--white); }
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .exp-card {
+      border: 1px solid var(--smoke);
+      padding: 2rem 1.8rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .exp-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 20px rgba(201,151,42,0.1);
+    }
+    .exp-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .exp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .exp-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── EXPERIENCE TIMELINE ── */
+    .experience { background: var(--navy); color: var(--white); }
+    .experience .section-title { color: var(--white); }
+    .experience .section-lead { color: rgba(214,208,200,0.7); }
+    .timeline {
+      margin-top: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-left: 2px solid rgba(201,151,42,0.4);
+      padding-left: 2.5rem;
+    }
+    .tl-item {
+      position: relative;
+      padding-bottom: 2.8rem;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot {
+      position: absolute;
+      left: -3.1rem;
+      top: 0.3rem;
+      width: 14px; height: 14px;
+      background: var(--gold);
+      border-radius: 50%;
+      border: 2px solid var(--navy);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .tl-period {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .tl-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+    .tl-company {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--smoke);
+      margin-bottom: 0.6rem;
+    }
+    .tl-desc {
+      font-size: 0.87rem;
+      color: rgba(214,208,200,0.7);
+      line-height: 1.7;
+      max-width: 540px;
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--cream); text-align: center; }
+    .contact-box {
+      max-width: 560px;
+      margin: 3rem auto 0;
+      background: var(--white);
+      border: 1px solid var(--smoke);
+      padding: 3rem 2.5rem;
+    }
+    .contact-line {
+      display: flex; align-items: center; gap: 1rem;
+      font-size: 0.93rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+    .contact-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .contact-cta {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 2.5rem;
+      transition: background 0.2s;
+    }
+    .contact-cta:hover { background: var(--steel); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(214,208,200,0.5);
+      text-align: center;
+      padding: 1.5rem 2rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-inner { margin-left: 1.5rem; }
+      .hero::after { display: none; }
+      .stat-item { min-width: 140px; }
+      .timeline { padding-left: 1.5rem; }
+      .tl-dot { left: -2.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Haermon Aspuria</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Sales Consultant · Philippines</p>
+      <h1 class="hero-name">Haermon<br><span>"Monching"</span><br>Aspuria</h1>
+      <p class="hero-title">15+ Years Closing Deals in Automotive & Industrial Sales</p>
+      <p class="hero-desc">
+        From flagship Honda and Hyundai showrooms to field-level industrial distribution across Luzon —
+        I build client trust, move units, and grow territory revenue. Let's talk about what I can do for your team.
+      </p>
+      <a href="#contact" class="hero-cta">Get in Touch →</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-num">15<span>+</span></div>
+      <div class="stat-label">Years in Sales</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Major Brands</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">Client-First Approach</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">QC</div>
+      <div class="stat-label">Based in Quezon City</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <p class="section-eyebrow">About Me</p>
+    <h2 class="section-title">Sales is a craft,<br>not just a quota.</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm Monching — a senior sales professional with a background spanning Computer Science and Mechanical Engineering,
+          giving me the rare ability to speak both the language of the customer and the language of the product.
+        </p>
+        <p>
+          My career has taken me through some of the biggest automotive dealerships in Metro Manila, and into industrial
+          sales covering territory management across the Philippines.
+        </p>
+        <p class="section-lead">Brands I've represented:</p>
+        <div class="brand-list">
+          <div class="brand-item"><span class="brand-dot"></span>Hyundai – Prince Motor Corp. (Commonwealth)</div>
+          <div class="brand-item"><span class="brand-dot"></span>Honda – Gateway Fairview Motors (Fairview)</div>
+          <div class="brand-item"><span class="brand-dot"></span>Würth Philippines – Field Sales Representative</div>
+        </div>
+      </div>
+      <div class="about-card">
+        <p>
+          Whether I'm presenting a new vehicle lineup, negotiating fleet deals, or building long-term accounts in
+          the industrial fastener market — I bring the same energy: understand the client, solve their problem, close with confidence.
+        </p>
+        <div class="about-card-author">— Haermon "Monching" Aspuria</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section class="expertise" id="expertise">
+    <p class="section-eyebrow">What I Bring</p>
+    <h2 class="section-title">Core Competencies</h2>
+    <div class="expertise-grid">
+      <div class="exp-card">
+        <div class="exp-icon">🚗</div>
+        <div class="exp-title">Automotive Sales</div>
+        <div class="exp-desc">Unit sales, test drive conversions, financing facilitation, and showroom floor management across leading Philippine brands.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🗺️</div>
+        <div class="exp-title">Territory Management</div>
+        <div class="exp-desc">Systematic client prospecting, route planning, and account coverage across defined geographic territories.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🤝</div>
+        <div class="exp-title">Fleet & B2B Sales</div>
+        <div class="exp-desc">Fleet sales acquisition, corporate accounts management, and multi-unit deal negotiation for institutional buyers.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">📊</div>
+        <div class="exp-title">FAB Presentations</div>
+        <div class="exp-desc">Feature-Advantage-Benefit structured pitches tailored to each client's unique needs and buying motivation.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">💳</div>
+        <div class="exp-title">Financing Applications</div>
+        <div class="exp-desc">End-to-end handling of in-house and bank financing applications to accelerate deal closures.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">📞</div>
+        <div class="exp-title">Client Relationship</div>
+        <div class="exp-desc">After-sales follow-through, referral cultivation, and accounts receivable management for long-term retention.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience" id="experience">
+    <p class="section-eyebrow">Career Path</p>
+    <h2 class="section-title">15 Years on the Ground</h2>
+    <p class="section-lead">A track record built deal by deal, client by client, across the Philippine automotive and industrial landscape.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Recent</div>
+        <div class="tl-role">Field Sales Representative</div>
+        <div class="tl-company">Würth Philippines</div>
+        <div class="tl-desc">Industrial fastener and assembly product sales covering assigned territories in Metro Manila and nearby provinces. Client prospecting, product demonstrations, and accounts management.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Prior</div>
+        <div class="tl-role">Sales Consultant</div>
+        <div class="tl-company">Gateway Fairview Motors Inc. — Honda Fairview</div>
+        <div class="tl-desc">Full-cycle automotive sales: lead qualification, vehicle demos, financing assistance, and after-sales coordination for one of Honda's high-volume dealerships in Quezon City.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Earlier</div>
+        <div class="tl-role">Sales Consultant</div>
+        <div class="tl-company">Prince Motor Corp. — Hyundai Commonwealth</div>
+        <div class="tl-desc">New vehicle unit sales, customer consultations, trade-in assessments, and financing referrals. Built foundational dealership sales competencies across Hyundai's full model range.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <p class="section-eyebrow">Let's Connect</p>
+    <h2 class="section-title">Ready to Contribute</h2>
+    <p class="section-lead" style="margin: 0 auto;">
+      Looking for a seasoned sales professional for your team? I'm open to new opportunities in automotive, industrial, or B2B sales.
+    </p>
+    <div class="contact-box">
+      <div class="contact-line"><span class="contact-icon">📍</span> Quezon City, Metro Manila, Philippines</div>
+      <div class="contact-line"><span class="contact-icon">🏢</span> Open to dealership, field sales, and corporate roles</div>
+      <div class="contact-line"><span class="contact-icon">🎓</span> BS Computer Science | Background in Mechanical Engineering</div>
+      <div class="contact-line"><span class="contact-icon">💼</span> 15+ years · Automotive & Industrial Sales</div>
+      <a href="mailto:monching@email.com" class="contact-cta">Send Me a Message</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Haermon "Monching" Aspuria · Sales Consultant · Quezon City, Philippines
+  </footer>
+
+</body>
+</html>
